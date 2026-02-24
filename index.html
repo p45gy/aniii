@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aniii — Stream your favourite anime in an immersive antigravity experience." />
+  <title>Aniii — Anime in Outer Space</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ★ Star‑field canvas (drawn by JS) -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- ============================================
+       NAVIGATION
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="logo">Aniii</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#popular">Popular</a></li>
+      <li><a href="#genres">Genres</a></li>
+    </ul>
+
+    <!-- Search box -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search anime…"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- Hamburger toggle (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero" id="home">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Streaming Now — Antigravity Mode
+    </div>
+
+    <h1>Stream Anime<br />Beyond Gravity</h1>
+
+    <p>
+      Immerse yourself in an infinite universe of anime. Floating visuals,
+      cosmic themes, and everything you love — all in one place.
+    </p>
+
+    <a href="#trending" class="hero-cta">
+      ▶ Explore Now
+    </a>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TRENDING ANIME
+       ============================================ -->
+  <section class="section" id="trending">
+    <div class="section-header">
+      <h2>🔥 Trending Now</h2>
+      <a href="#" class="see-all">See all →</a>
+    </div>
+
+    <div class="anime-grid" id="trendingGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- ============================================
+       POPULAR ANIME
+       ============================================ -->
+  <section class="section" id="popular">
+    <div class="section-header">
+      <h2>⭐ Most Popular</h2>
+      <a href="#" class="see-all">See all →</a>
+    </div>
+
+    <div class="genre-pills" id="genrePills">
+      <!-- Genre filters injected by JS -->
+    </div>
+
+    <div class="anime-grid" id="popularGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- ============================================
+       VIDEO PLAYER MODAL
+       ============================================ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <!-- Close button -->
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+      <!-- Video wrapper with custom controls -->
+      <div class="video-wrapper" id="videoWrapper">
+        <video id="videoPlayer" preload="metadata">
+          <!-- Source set dynamically via JS -->
+        </video>
+
+        <!-- Custom controls bar -->
+        <div class="custom-controls" id="customControls">
+          <button class="ctrl-btn" id="playPauseBtn" aria-label="Play / Pause">▶</button>
+
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+
+          <button class="ctrl-btn" id="muteBtn" aria-label="Mute">🔊</button>
+          <input type="range" class="volume-slider" id="volumeSlider"
+                 min="0" max="1" step="0.05" value="1" />
+
+          <button class="ctrl-btn" id="fullscreenBtn" aria-label="Fullscreen">⛶</button>
+        </div>
+      </div>
+
+      <!-- Meta info below player -->
+      <div class="modal-meta" id="modalMeta">
+        <h3 id="modalTitle">Anime Title</h3>
+        <p  id="modalDesc">Description loading…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="footer-brand">Aniii</div>
+    <p>&copy; 2026 Aniii. Made with 💜 for anime fans floating in space.</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
